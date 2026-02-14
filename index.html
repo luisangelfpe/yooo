@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Vane ❤️</title>
+
+<style>
+html,body{
+  margin:0;
+  padding:0;
+  height:100%;
+  overflow:hidden;
+  background:#8B0000;
+  font-family:'Segoe UI', cursive;
+}
+
+/* SOBRE */
+.sobre{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:300px;
+  height:200px;
+  background:#b30000;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 0 40px rgba(255,0,0,0.8);
+  transition:1s;
+}
+
+.tapa{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:#ff1a1a;
+  clip-path:polygon(0 0, 50% 60%, 100% 0);
+  transition:1s;
+}
+
+/* CARTA */
+.carta{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:70%;
+  max-width:600px;
+  background:rgba(0,0,0,0.6);
+  padding:30px;
+  border-radius:20px;
+  color:white;
+  text-align:center;
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 40px rgba(255,0,0,0.9);
+  transition:1s;
+}
+
+/* CORAZONES */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  font-size:35px;
+  animation:flotar linear infinite;
+}
+
+@keyframes flotar{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-120vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="sobre" onclick="abrirCarta()">
+  <div class="tapa"></div>
+</div>
+
+<div class="carta" id="carta">
+<h1>🌹 Feliz San Valentín Vane 🌹</h1>
+<p>
+Eres la niña más hermosa que he conocido en toda mi vida ❤️<br><br>
+Te amo muchísimo mi amor 💖<br><br>
+Tu regalo viene en camino 🎁✨<br><br>
+Perdóname por cada enojada que te doy 🥺  
+quiero mejorar por ti y para ti 💕<br><br>
+Desearía estar cerquita de ti este día… si no todos 🫶  
+pero aunque no fue posible, mi corazón siempre está contigo ❤️<br><br>
+Te mando millones de besitos 💋💋💋<br>
+Eres mi pensamiento diario, mi sonrisa favorita y mi amor eterno 💘<br><br>
+Te amoooo demasiado mi princesa hermosa 👑❤️
+</p>
+</div>
+
+<script>
+
+// abrir sobre
+function abrirCarta(){
+  document.querySelector(".tapa").style.transform="rotateX(180deg)";
+  document.querySelector(".sobre").style.opacity="0";
+  setTimeout(()=>{
+    document.querySelector(".sobre").style.display="none";
+    document.getElementById("carta").style.transform="translate(-50%,-50%) scale(1)";
+  },800);
+}
+
+// corazones flotando
+function crearCorazon(){
+  const heart=document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},10000);
+}
+setInterval(crearCorazon,700);
+
+</script>
+
+</body>
+</html>
+
